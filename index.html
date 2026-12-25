@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSM</title>
+<meta name="theme-color" content="#0b4f82">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BSM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{
+  --pri:#0b5c94;
+  --pri-dark:#083f66;
+  --acc:#1393a8;
+  --bg1:#e6eff7;
+  --bg2:#f3f7fb;
+  --text:#132030;
+  --muted:#4a5d73;
+  --red:#c62828;
+  --green:#16793e;
+  --glass:rgba(255,255,255,0.72);
+  --glass-border:rgba(255,255,255,0.85);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at 15% 10%,#d7e8f7 0%,transparent 45%),
+             radial-gradient(circle at 85% 20%,#d6f0ef 0%,transparent 40%),
+             linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:Vazirmatn,Vazir,IRANSans,Tahoma,sans-serif;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.55;
+}
+header{
+  background:linear-gradient(135deg,rgba(11,79,130,0.88),rgba(19,147,168,0.82));
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  color:#fff;
+  padding:10px 12px 0;
+  box-shadow:0 6px 24px rgba(11,79,130,0.18);
+  border-bottom:1px solid rgba(255,255,255,0.28);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.wrap{max-width:1280px;margin:auto}
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-box{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.2))}
+header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:1px}
+#status{font-size:11.5px;font-weight:600;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);padding:4px 10px;border-radius:999px;backdrop-filter:blur(8px)}
+
+nav{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  scrollbar-width:thin;
+}
+nav button{
+  flex:0 0 auto;
+  border:1px solid rgba(255,255,255,0.34);
+  border-radius:13px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#fff;
+  padding:8px 16px;
+  font-size:13.5px;
+  font-weight:700;
+  min-height:40px;
+  transition:all .2s ease;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.35);
+}
+nav button .ico{font-size:16px;line-height:1}
+nav button:hover{background:rgba(255,255,255,0.3)}
+nav button.on{
+  background:rgba(255,255,255,0.92);
+  color:var(--pri-dark);
+  border-color:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,0.14),inset 0 1px 0 #fff;
+}
+
+main{padding:12px 10px 28px}
+button,input,textarea,select{font:inherit;font-weight:500}
+button{
+  cursor:pointer;
+  border:1px solid rgba(11,92,148,0.22);
+  background:rgba(255,255,255,0.85);
+  color:var(--text);
+  border-radius:9px;
+  padding:5px 11px;
+  font-size:12.5px;
+  font-weight:700;
+  min-height:32px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:all .15s ease;
+  box-shadow:0 1px 3px rgba(11,79,130,0.08);
+}
+button:hover{background:#fff;border-color:var(--pri)}
+button.primary{
+  background:linear-gradient(135deg,#0d6bab,#0a4f82);
+  border-color:#094470;
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(11,79,130,0.22);
+}
+button.primary:hover{filter:brightness(1.06)}
+button.red{color:var(--red);border-color:rgba(198,40,40,0.3)}
+button.red:hover{background:#fff5f5;border-color:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+input,textarea,select{
+  width:100%;
+  padding:7px 9px;
+  border:1px solid #bdcad8;
+  border-radius:9px;
+  background:rgba(255,255,255,0.92);
+  color:var(--text);
+  font-size:14px;
+  font-weight:600;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(11,92,148,0.12)}
+input[readonly]{background:#edf2f7;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--red)}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.row-inline{display:flex;gap:6px;align-items:center}
+.row-inline>*{flex:1}
+.row-inline button{flex:0 0 auto}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.card{
+  background:var(--bg);
+  backdrop-filter:blur(12px);
+  border:1.5px solid var(--c);
+  border-radius:15px;
+  box-shadow:0 6px 20px rgba(11,79,130,0.09),inset 0 1px 0 rgba(255,255,255,0.75);
+  padding:0 12px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.card h2{
+  margin:0 -12px 2px;
+  padding:8px 12px;
+  font-size:14px;
+  font-weight:800;
+  background:var(--c);
+  color:#fff;
+  border-radius:13px 13px 0 0;
+}
+textarea{resize:vertical;overflow-y:auto;line-height:1.65}
+.radios{display:flex;gap:14px;flex-wrap:wrap;border:1px solid #bdcad8;background:#fff;border-radius:9px;padding:7px 9px}
+.radios.disabled{background:#edf2f7;opacity:.6;pointer-events:none}
+.radios label{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:700;color:var(--text);margin:0}
+.radios input{width:17px;height:17px;margin:0}
+.hist{background:rgba(255,247,224,0.9);border:1px solid #efd99d;border-radius:8px;padding:6px 9px;font-size:12.5px;font-weight:600}
+.check{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#b42318;margin:2px 0}
+input.debt{color:var(--red);border-color:var(--red);font-weight:800}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.actions .primary.big-save{flex:1;min-width:160px;min-height:36px}
+
+.panel{
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  padding:10px;
+  margin-bottom:10px;
+  box-shadow:0 4px 16px rgba(11,79,130,0.07);
+}
+.panel:has(.export-menu:not([hidden])){z-index:40}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:end}
+.sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px}
+.sum{
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  padding:8px 10px;
+  border-right:4px solid var(--green);
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  box-shadow:0 3px 12px rgba(11,79,130,0.06);
+}
+.sum.red{border-right-color:var(--red)}
+.sum b{display:block;font-size:15px;font-weight:800;color:var(--text);margin-top:2px}
+.red,.sum.red b{color:var(--red)}
+
+.db-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#2b4157;
+  background:rgba(255,255,255,0.68);
+  border:1px solid rgba(11,92,148,0.16);
+  border-radius:10px;
+  padding:6px 10px;
+  margin-bottom:8px;
+}
+.db-bar .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#e1effa;color:var(--pri-dark);font-size:11px;font-weight:800}
+.db-bar .badge.manual{background:#fff0d4;color:#8a5300}
+.header-db-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:11px;
+  font-weight:700;
+  color:#fff;
+  background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.26);
+  border-radius:999px;
+  padding:2px 10px;
+}
+.header-db-bar .badge{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,0.92);color:var(--pri-dark);font-size:10.5px;font-weight:800}
+.header-db-bar .badge.manual{background:#fff0d4;color:#8a5300}
+
+.table{
+  overflow:auto;
+  background:rgba(255,255,255,0.92);
+  border-radius:14px;
+  max-height:72vh;
+  border:1.5px solid rgba(11,92,148,0.45);
+  box-shadow:0 6px 20px rgba(11,79,130,0.11);
+}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px;font-size:12.5px;font-weight:600}
+table.compact{min-width:720px}
+th,td{border-bottom:1px solid #d5e0ec;border-left:1px solid #e3ebf4;padding:7px 8px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+th{background:linear-gradient(#14659e,#0b4f82);color:#fff;position:sticky;top:0;white-space:nowrap;font-weight:700;font-size:12px}
+tbody tr:nth-child(even){background:#f0f6fb}
+tbody tr:hover{background:#fff8e4}
+td{max-width:210px;white-space:pre-line}
+td.num{text-align:center;font-weight:800;color:var(--pri)}
+td.money{white-space:nowrap;font-weight:800;color:var(--green)}
+td.money.red{color:var(--red);background:#fdecec}
+td button{padding:3px 8px;min-height:26px;margin:2px;font-size:11.5px}
+
+.resume h3{margin:0 0 8px;color:var(--pri)}
+.resume .sums .sum{border-right-color:var(--acc)}
+#resume,#custReport{margin-bottom:12px}
+#print{display:none}
+
+.chart-wrap{overflow-x:auto;padding:10px 4px}
+.chart-legend button.leg-btn{
+  background:rgba(255,255,255,0.85);
+  border:1px solid rgba(11,92,148,0.22);
+  border-radius:999px;
+  padding:4px 11px;
+  min-height:28px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+  box-shadow:none;
+}
+.chart-legend button.leg-btn.off{opacity:.42;text-decoration:line-through;background:#eef2f6}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:700;margin-bottom:10px}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.bars-grid{display:flex;align-items:flex-end;gap:14px;min-height:220px;padding:12px 10px 6px;border-bottom:2px solid #9ab0c7;background:repeating-linear-gradient(to top,transparent 0,transparent 43px,rgba(11,79,130,0.08) 44px);width:max-content;min-width:100%}
+.month-col{flex:0 0 auto;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar-group{display:flex;align-items:flex-end;gap:4px;height:175px}
+.bar{width:16px;border-radius:5px 5px 0 0;position:relative;min-height:2px;transition:height .25s ease}
+.bar:hover::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:104%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#132030;
+  color:#fff;
+  padding:4px 7px;
+  border-radius:6px;
+  font-size:11px;
+  white-space:nowrap;
+  z-index:10;
+  pointer-events:none;
+}
+.month-label{font-size:11.5px;font-weight:800;color:#273b50;text-align:center}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(19,32,48,0.94);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 8px 24px rgba(0,0,0,0.22);
+  z-index:50;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+@page{size:A4 portrait;margin:8mm}
+#modal,.overlay{position:fixed;inset:0;background:rgba(10,25,40,0.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:20}
+[hidden]{display:none!important}
+.cal{background:rgba(255,255,255,0.96);border:1px solid #fff;border-radius:16px;padding:14px;width:min(360px,94vw);max-height:92vh;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,0.22)}
+.cal-head{display:flex;gap:4px;margin-bottom:8px}
+.cal-head select{padding:5px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.days button{padding:7px 0;border:0;min-height:30px;box-shadow:none}
+.days button.sel{background:var(--pri);color:#fff}
+.days button.today{outline:2px solid var(--acc)}
+.days .fri{color:var(--red)}
+.days button.sel.fri{color:#fff}
+.row{display:flex;gap:6px;align-items:center;border-top:1px solid #d5e0ec;padding:6px 0}
+.row span{flex:1;white-space:pre-line;font-size:12.5px}
+
+.export-box{position:relative;display:inline-block;z-index:30}
+.export-menu{
+  position:absolute;
+  top:108%;
+  right:0;
+  background:#ffffff;
+  border:1px solid #b9cade;
+  border-radius:10px;
+  padding:5px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.22);
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:175px;
+}
+.export-menu button{justify-content:flex-start;border:0;box-shadow:none}
+.export-menu button:hover{background:#eef5fb}
+
+@media print{
+  body{background:#fff;color:#000}
+  body>*:not(#print){display:none!important}
+  #print{display:block;padding:0 3px;font-family:Tahoma,sans-serif;font-size:11px;color:#000}
+  .print-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1.5pt solid #000;padding-bottom:6px;margin-bottom:8px}
+  #print h2{font-size:14px;font-weight:bold;margin:0 0 6px;text-align:center}
+  #print h3{font-size:12px;margin:10px 0 4px}
+  #print p{margin:0;font-size:10px}
+  #print table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:9.5px;background:none}
+  #print th,#print td{border:0.5pt solid #000;padding:3px 4px;text-align:right;vertical-align:top;color:#000;background:none;font-weight:normal;position:static;max-width:none;white-space:pre-line;overflow-wrap:break-word}
+  #print th{font-weight:bold}
+  #print tr{break-inside:avoid}
+  #print .dash-print-wrap{border:1px solid #000;border-radius:8px;padding:10px;margin-top:6px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #print .bars-grid{display:flex;align-items:flex-end;gap:10px;min-height:200px;padding:10px 6px 6px;border-bottom:1.5px solid #000;width:100%}
+  #print .month-col{flex:1;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  #print .bar-group{display:flex;align-items:flex-end;gap:3px;height:155px}
+  #print .bar{width:12px;border-radius:3px 3px 0 0;border:0.5px solid #000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #print .month-label{font-size:9px;font-weight:bold;text-align:center}
+  #print .chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;margin-bottom:8px}
+  #print .chart-legend span{display:inline-flex;align-items:center;gap:4px}
+  #print .dot{width:10px;height:10px;border-radius:2px;border:0.5px solid #000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand-bar">
+    <div class="brand">
+      <span class="logo-box" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bsmG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#0b4f82"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#bsmG)" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>
+          <path d="M11 26L17 13H23L20.2 19H28L18.5 29L20.5 22.5H13.8L11 26Z" fill="#fff"/>
+          <circle cx="29" cy="11" r="2.6" fill="#fde047"/>
+        </svg>
+      </span>
+      <h1>BSM</h1>
+    </div>
+    <div class="header-actions" style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+        <button type="button" id="backup">پشتیبان‌گیری</button>
+        <button type="button" id="restore">بازیابی</button>
+        <div id="status"></div>
+      </div>
+      <div id="headerDbBar" class="header-db-bar"></div>
+    </div>
+  </div>
+  <nav id="navTabs">
+    <button data-tab="form" class="on"><span class="ico">📝</span> ثبت سرویس</button>
+    <button data-tab="active"><span class="ico">⏳</span> سرویس در حال انجام <span id="cntActive">(0)</span></button>
+    <button data-tab="done"><span class="ico">✅</span> سرویس انجام شده <span id="cntDone">(0)</span></button>
+    <button data-tab="report"><span class="ico">📋</span> گزارش کلی <span id="cntReport">(0)</span></button>
+    <button data-tab="customers"><span class="ico">👥</span> مشتریان</button>
+    <button data-tab="techs"><span class="ico">🛠️</span> سرویس‌کاران</button>
+    <button data-tab="dashboard"><span class="ico">📊</span> داشبورد</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<p id="warn" class="red"></p>
+
+<!-- تب ۱: ثبت سرویس -->
+<form id="formView" autocomplete="off">
+  <div class="cards">
+    <section class="card" style="--c:#0b5c94;--bg:rgba(232,243,253,0.78)">
+      <h2>۱) اطلاعات مشتری</h2>
+      <label>انتخاب از مشتریان قبلی (اختیاری)
+        <select id="pickCust"></select>
+      </label>
+      <div class="row-inline">
+        <label>تاریخ ثبت سفارش<input id="date" readonly></label>
+        <label style="max-width:110px">ساعت ثبت<input id="time" readonly></label>
+      </div>
+      <label>نام مشتری<textarea id="cName" rows="1"></textarea></label>
+      <label>آدرس مشتری<textarea id="cAddr" rows="2"></textarea></label>
+      <label>شماره تماس مشتری<input id="cPhone" type="tel"></label>
+      <div class="hist">سابقه مشتری: <b id="cHist"></b></div>
+      <div class="hist">بدهی قبلی مشتری: <b id="cOwe"></b></div>
+      <label>نوع سرویس<input id="type" list="types"></label>
+      <label>خلاصه مشکل<textarea id="problem" rows="2"></textarea></label>
+    </section>
+
+    <section class="card" style="--c:#167e55;--bg:rgba(231,246,238,0.78)">
+      <h2>۲) سرویس‌کار</h2>
+      <label>انتخاب از سرویس‌کاران قبلی (اختیاری)<select id="techId"></select></label>
+      <label>نام سرویس‌کار<input id="tName" placeholder="نام سرویس‌کار جدید یا انتخاب‌شده"></label>
+      <label>شماره تماس<input id="tPhone" type="tel"></label>
+      <label>آدرس<textarea id="tAddr" rows="2"></textarea></label>
+      <button type="button" id="manage">مدیریت و ویرایش لیست سرویس‌کاران</button>
+      <div class="hist">تعداد سرویس‌های قبلی: <b id="tHist"></b></div>
+      <div class="hist">رضایت مشتریان: <b id="tSat"></b></div>
+      <div class="hist">بدهی کمیسیون سرویس‌کار: <b id="tOwe"></b></div>
+    </section>
+
+    <section class="card" style="--c:#7c47b0;--bg:rgba(243,235,250,0.78)">
+      <h2>۳) خدمات انجام شده</h2>
+      <div class="row-inline">
+        <label>تاریخ شروع خدمات<input id="startDate" readonly placeholder="انتخاب تاریخ"></label>
+        <button type="button" id="clrStart" title="پاک کردن">✕</button>
+      </div>
+      <div class="row-inline">
+        <label>تاریخ پایان خدمات<input id="endDate" readonly placeholder="انتخاب تاریخ"></label>
+        <button type="button" id="clrEnd" title="پاک کردن">✕</button>
+      </div>
+      <label>مدت زمان انتظار (روز)<input id="waitDays" readonly placeholder="خودکار محاسبه می‌شود"></label>
+      <label>خلاصه توضیحات کار<textarea id="work" rows="3"></textarea></label>
+      <label>تعویض قطعات<textarea id="replaced" rows="2"></textarea></label>
+      <label>تعمیر قطعات<textarea id="repaired" rows="2"></textarea></label>
+    </section>
+
+    <section class="card" style="--c:#b07319;--bg:rgba(252,243,227,0.78)">
+      <h2>۴) وضعیت مالی (تومان)</h2>
+      <label>هزینه کل از مشتری<input id="cost" inputmode="numeric"></label>
+      <div class="row-inline">
+        <label>تاریخ تسویه مشتری (اختیاری)<input id="cSettleDate" readonly placeholder="خالی / انتخاب"></label>
+        <button type="button" id="clrCSettle" title="پاک کردن">✕</button>
+      </div>
+      <label class="check"><input type="checkbox" id="cDebt">مشتری بدهکار است (پرداخت نشده)</label>
+
+      <label>مبلغ کمیسیون از سرویس‌کار<input id="fee" inputmode="numeric"></label>
+      <div class="row-inline">
+        <label>تاریخ تسویه کمیسیون (اختیاری)<input id="tSettleDate" readonly placeholder="خالی / انتخاب"></label>
+        <button type="button" id="clrTSettle" title="پاک کردن">✕</button>
+      </div>
+      <label class="check"><input type="checkbox" id="tDebt">کمیسیون بدهکار است (پرداخت نشده)</label>
+
+      <label>رضایت مشتری از سرویس‌کار <span id="satHint" style="font-weight:500;color:#8a5300"></span></label>
+      <div class="radios" id="satBox">
+        <label><input type="radio" name="sat" value="yes">دارد</label>
+        <label><input type="radio" name="sat" value="no">ندارد</label>
+        <label><input type="radio" name="sat" value="" checked>ثبت نشده</label>
+      </div>
+    </section>
+  </div>
+  <div class="actions">
+    <button class="primary big-save" id="save">ذخیره در لیست</button>
+    <button type="button" id="clear">خالی کردن اطلاعات</button>
+  </div>
+</form>
+
+<!-- تب‌های ۲، ۳ و ۴: سرویس در حال انجام / انجام شده / گزارش کلی -->
+<div id="listView" hidden>
+  <div id="reportExtras">
+    <div class="panel">
+      <div class="grid">
+        <label>رزومه سرویس‌کار<select id="rTech"></select></label>
+        <button type="button" id="showResume" class="primary">نمایش رزومه</button>
+        <label>گزارش خدمات مشتری<select id="rCust"></select></label>
+        <button type="button" id="showCust" class="primary">نمایش گزارش مشتری</button>
+      </div>
+    </div>
+    <div id="resume" class="panel resume" hidden></div>
+    <div id="custReport" class="panel resume" hidden></div>
+  </div>
+
+  <div class="panel">
+    <div class="grid">
+      <label>از تاریخ<input id="fFrom" readonly placeholder="انتخاب"></label>
+      <label>تا تاریخ<input id="fTo" readonly placeholder="انتخاب"></label>
+      <label>نام مشتری<input id="fCName"></label>
+      <label>تلفن مشتری<input id="fCPhone" type="tel"></label>
+      <label>سرویس‌کار<select id="fTech"></select></label>
+      <label>تلفن سرویس‌کار<input id="fTPhone" type="tel"></label>
+      <label>وضعیت بدهی<select id="fDebt">
+        <option value="">همه</option>
+        <option value="c">مشتری بدهکار</option>
+        <option value="t">سرویس‌کار بدهکار</option>
+        <option value="any">هر نوع بدهی</option>
+        <option value="none">بدون بدهی</option>
+      </select></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="noFilter">حذف فیلترها</button>
+      <button type="button" id="pdf" class="primary">خروجی PDF / چاپ</button>
+      <div class="export-box">
+        <button type="button" id="exportBtn">خروجی اکسل ▾</button>
+        <div class="export-menu" id="exportMenu" hidden>
+          <button type="button" id="expXls">فایل اکسل عادی (.xls)</button>
+          <button type="button" id="expCsv">فایل متنی (.csv)</button>
+        </div>
+      </div>
+      <input type="file" id="file" accept=".json" hidden>
+    </div>
+  </div>
+
+  <div class="sums" id="sums"></div>
+  <div class="db-bar" id="dbBar">
+    <span id="dbSourceInfo"></span>
+    <span id="dbBackupInfo"></span>
+  </div>
+  <div id="listTable"></div>
+</div>
+
+<!-- تب ۵: مشتریان -->
+<div id="customersView" hidden>
+  <div class="panel">
+    <div class="grid">
+      <label>جستجو (نام / تلفن / آدرس)<input id="cfQuery"></label>
+      <label>وضعیت بدهی<select id="cfDebt">
+        <option value="">همه</option>
+        <option value="debt">دارای بدهی</option>
+        <option value="clear">بدون بدهی</option>
+      </select></label>
+      <button type="button" id="addCustBtn" class="primary">➕ معرفی مشتری جدید</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="custPdf" class="primary">خروجی PDF / چاپ</button>
+      <div class="export-box">
+        <button type="button" id="custExportBtn">خروجی اکسل ▾</button>
+        <div class="export-menu" id="custExportMenu" hidden>
+          <button type="button" id="custExpXls">فایل اکسل عادی (.xls)</button>
+          <button type="button" id="custExpCsv">فایل متنی (.csv)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sums" id="custSums"></div>
+  <div id="custTable"></div>
+</div>
+
+<!-- تب ۶: سرویس‌کاران -->
+<div id="techsView" hidden>
+  <div class="panel">
+    <div class="grid">
+      <label>جستجو (نام / تلفن / آدرس)<input id="tfQuery"></label>
+      <label>وضعیت بدهی کمیسیون<select id="tfDebt">
+        <option value="">همه</option>
+        <option value="debt">دارای بدهی کمیسیون</option>
+        <option value="clear">بدون بدهی</option>
+      </select></label>
+      <button type="button" id="addTechBtn" class="primary">➕ افزودن سرویس‌کار جدید</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="techPdf" class="primary">خروجی PDF / چاپ</button>
+      <div class="export-box">
+        <button type="button" id="techExportBtn">خروجی اکسل ▾</button>
+        <div class="export-menu" id="techExportMenu" hidden>
+          <button type="button" id="techExpXls">فایل اکسل عادی (.xls)</button>
+          <button type="button" id="techExpCsv">فایل متنی (.csv)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sums" id="techSums"></div>
+  <div id="techTable"></div>
+</div>
+
+<!-- تب ۷: داشبورد -->
+<div id="dashboardView" hidden>
+  <div class="panel">
+    <div class="grid">
+      <label>از تاریخ<input id="dFrom" readonly placeholder="شروع"></label>
+      <label>تا تاریخ<input id="dTo" readonly placeholder="پایان"></label>
+      <button type="button" id="dReset" class="primary">سال جاری</button>
+    </div>
+  </div>
+  <div class="sums" id="dashSums"></div>
+  <div class="panel">
+    <div class="chart-legend" id="dashLegend">
+      <button type="button" class="leg-btn" data-series="count"><i class="dot" style="background:#0b5c94"></i> تعداد سفارشات</button>
+      <button type="button" class="leg-btn" data-series="rev"><i class="dot" style="background:#16793e"></i> مبلغ کل دریافتی از مشتری</button>
+      <button type="button" class="leg-btn" data-series="feePaid"><i class="dot" style="background:#1393a8"></i> مبلغ کل کمیسیون دریافت‌شده</button>
+      <button type="button" class="leg-btn" data-series="feeDebt"><i class="dot" style="background:#c62828"></i> مبلغ بدهی کمیسیون‌ها</button>
+    </div>
+    <div class="chart-wrap" id="dashChart"></div>
+    <div class="actions" style="justify-content:flex-end;margin-top:12px;margin-bottom:0">
+      <button type="button" id="dashPdf" class="primary">خروجی PDF نمودار</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<datalist id="types"></datalist>
+<div id="print"></div>
+
+<!-- پنجره ورود/پیام -->
+<div id="gate" class="overlay" hidden><div class="cal">
+  <h3 id="gTitle" style="margin-top:0"></h3>
+  <p id="gText" style="white-space:pre-line;font-size:13px"></p>
+  <div class="actions"><button type="button" class="primary" id="gOk"></button><button type="button" id="gAlt"></button></div>
+</div></div>
+
+<!-- مودال مدیریت سرویس‌کاران -->
+<div id="techModal" class="overlay" hidden><div class="cal">
+  <h3 style="margin-top:0">سرویس‌کاران</h3>
+  <label>نام و نام خانوادگی<input id="mName"></label>
+  <label>شماره تماس<input id="mPhone" type="tel"></label>
+  <label>آدرس<textarea id="mAddr" rows="2"></textarea></label>
+  <div class="actions">
+    <button type="button" class="primary" id="mSave">افزودن</button>
+    <button type="button" id="mNew">خالی کردن اطلاعات</button>
+    <button type="button" id="mClose">بستن</button>
+  </div>
+  <div id="mList"></div>
+</div></div>
+
+<!-- مودال معرفی مشتری جدید -->
+<div id="custModal" class="overlay" hidden><div class="cal">
+  <h3 style="margin-top:0">معرفی مشتری جدید</h3>
+  <label>نام مشتری<input id="cmName"></label>
+  <label>شماره تماس<input id="cmPhone" type="tel"></label>
+  <label>آدرس<textarea id="cmAddr" rows="2"></textarea></label>
+  <div class="actions">
+    <button type="button" class="primary" id="cmSave">ثبت مشتری</button>
+    <button type="button" id="cmClose">بستن</button>
+  </div>
+</div></div>
+
+<!-- مودال تقویم شمسی -->
+<div id="modal" hidden><div class="cal">
+  <div class="cal-head">
+    <button type="button" id="prev">›</button>
+    <select id="month"></select>
+    <select id="year"></select>
+    <button type="button" id="next">‹</button>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="actions">
+    <button type="button" id="todayBtn">امروز</button>
+    <button type="button" id="closeCal">بستن</button>
+  </div>
+</div></div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const KEY='service-v2', OLD='customers-v1', TKEY='service-techs';
+const CACHE='bsm-db', CHANGED='bsm-unsaved', META='bsm-meta';
+const TEXT=['date','time','cName','cAddr','cPhone','type','problem','tName','tAddr','tPhone','startDate','endDate','work','replaced','repaired','cSettleDate','tSettleDate'];
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const WEEK=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const $=id=>document.getElementById(id);
+
+let items=[], techs=[], extraCusts=[], hiddenCusts=[];
+let editing=null, dirty=false, resumeId='', custId='';
+let activeTab='form';
+let dbMeta={source:'browser',fileName:'',lastBackup:'',lastLoaded:''};
+
+const BSM_LOGO_SVG=`<svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="36" height="36" rx="11" fill="#0b4f82"/><path d="M11 26L17 13H23L20.2 19H28L18.5 29L20.5 22.5H13.8L11 26Z" fill="#fff"/><circle cx="29" cy="11" r="2.6" fill="#fde047"/></svg>`;
+
+/* ---------- تاریخ شمسی و محاسبه روز ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const div=(a,b)=>Math.floor(a/b);
+function g2j(gy,gm,gd){
+  const before=[0,31,59,90,120,151,181,212,243,273,304,334], y2=gm>2?gy+1:gy;
+  let days=355666+365*gy+div(y2+3,4)-div(y2+99,100)+div(y2+399,400)+gd+before[gm-1];
+  let jy=-1595+33*div(days,12053); days%=12053;
+  jy+=4*div(days,1461); days%=1461;
+  if(days>365){ jy+=div(days-1,365); days=(days-1)%365; }
+  return days<186?[jy,1+div(days,31),1+days%31]:[jy,7+div(days-186,30),1+(days-186)%30];
+}
+function j2g(jy,jm,jd){
+  jy+=1595;
+  let days=-355668+365*jy+div(jy,33)*8+div(jy%33+3,4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);
+  let gy=400*div(days,146097); days%=146097;
+  if(days>36524){ gy+=100*div(--days,36524); days%=36524; if(days>=365) days++; }
+  gy+=4*div(days,1461); days%=1461;
+  if(days>365){ gy+=div(days-1,365); days=(days-1)%365; }
+  const d=new Date(Date.UTC(gy,0,days+1));
+  return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()];
+}
+const fmt=(y,m,d)=>y+'/'+pad(m)+'/'+pad(d);
+const parts=s=>s.split('/').map(Number);
+function weekday(s){ const [y,m,d]=j2g(...parts(s)); return (new Date(Date.UTC(y,m-1,d)).getUTCDay()+1)%7; }
+function monthLength(y,m){ return m<=6?31:m<12?30:(g2j(...j2g(y,12,30))[0]===y?30:29); }
+function today(){ const n=new Date(); return fmt(...g2j(n.getFullYear(),n.getMonth()+1,n.getDate())); }
+function nowTime(){ const n=new Date(); return pad(n.getHours())+':'+pad(n.getMinutes()); }
+function nowStamp(){ return today()+' — '+nowTime(); }
+const dayText=s=>WEEK[weekday(s)]+' '+s;
+function diffDays(jStart,jEnd){
+  if(!jStart||!jEnd||!/^1[34]\d\d\/\d\d\/\d\d$/.test(jStart)||!/^1[34]\d\d\/\d\d\/\d\d$/.test(jEnd)) return '';
+  const [y1,m1,d1]=j2g(...parts(jStart)), [y2,m2,d2]=j2g(...parts(jEnd));
+  const t1=Date.UTC(y1,m1-1,d1), t2=Date.UTC(y2,m2-1,d2);
+  return Math.round((t2-t1)/86400000);
+}
+
+/* ---------- ابزارها ---------- */
+function norm(s){
+  return String(s??'').replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
+    .replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+}
+const key=s=>norm(s).replace(/[\s\u200c،,.\-_]+/g,'').toLowerCase();
+const phoneKey=s=>norm(s).replace(/\D/g,'').replace(/^(0098|98)(?=9\d{9}$)/,'').replace(/^0+/,'');
+const amount=s=>Number(norm(s).replace(/\D/g,''))||0;
+const money=n=>Number(n||0).toLocaleString('en-US');
+const same=(a,b,f,fn)=>fn(a[f])!==''&&fn(a[f])===fn(b[f]);
+const before=(x,c)=>x.id!==c.id&&(x.date<c.date||(x.date===c.date&&x.created<c.created));
+const custCount=c=>items.filter(x=>before(x,c)&&(same(x,c,'cPhone',phoneKey)||same(x,c,'cName',key)||same(x,c,'cAddr',key))).length;
+const techCount=c=>c.techId?items.filter(x=>x.techId===c.techId&&before(x,c)).length:0;
+const newest=(a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')||b.created-a.created;
+const custKey=c=>phoneKey(c.cPhone)?'p'+phoneKey(c.cPhone):key(c.cName)?'n'+key(c.cName):'';
+
+function satisfaction(id){
+  const rated=items.filter(x=>x.techId===id&&x.sat), yes=rated.filter(x=>x.sat==='yes').length;
+  return {yes,no:rated.length-yes,text:rated.length?Math.round(yes*100/rated.length)+'٪':'بدون نظر'};
+}
+const satText=id=>{ const s=satisfaction(id); return s.yes+s.no?s.text+' ('+s.yes+' راضی، '+s.no+' ناراضی)':s.text; };
+const el=(tag,text,cls)=>{ const e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e; };
+const lines=(...a)=>a.filter(Boolean).join('\n');
+const ltr=s=>s&&'\u2066'+s+'\u2069';
+const satLabel=v=>v==='yes'?'رضایت: دارد ✅':v==='no'?'رضایت: ندارد ❌':'';
+
+/* ---------- ذخیره‌سازی و متادیتا ---------- */
+function saveMeta(){ try{ localStorage.setItem(META,JSON.stringify(dbMeta)); }catch(e){} renderDbBar(); }
+function loadMeta(){ try{ const m=JSON.parse(localStorage.getItem(META)||'null'); if(m) dbMeta={...dbMeta,...m}; }catch(e){} }
+function renderDbBar(){
+  const isManual=dbMeta.source==='manual';
+  const label=isManual?'دیتابیس بصورت دستی لود شده است':'دیتابیس از مرورگر لود شده است';
+  const filePart=(isManual&&dbMeta.fileName)?('  فایل: '+dbMeta.fileName):'';
+  const backupText='آخرین پشتیبان‌گیری: '+(dbMeta.lastBackup||'ثبت نشده');
+
+  if($('dbSourceInfo')){
+    const badge=el('span',label,'badge'+(isManual?' manual':''));
+    $('dbSourceInfo').replaceChildren(badge);
+    if(filePart) $('dbSourceInfo').append(document.createTextNode(filePart));
+    $('dbBackupInfo').textContent=backupText;
+  }
+  if($('headerDbBar')){
+    const hBadge=el('span',label,'badge'+(isManual?' manual':''));
+    const hTxt=document.createTextNode(filePart+'  |  '+backupText);
+    $('headerDbBar').replaceChildren(hBadge,hTxt);
+  }
+}
+
+function clean(r){
+  if(!r||typeof r!=='object'||!r.id) return null;
+  if(r.cName===undefined&&typeof r.name==='string')
+    r={id:r.id,date:r.date,cName:r.name,cPhone:r.phone,cAddr:r.address};
+  const c={id:String(r.id),created:Number(r.created)||parseInt(r.id,10)||0};
+  TEXT.forEach(f=>c[f]=norm(r[f]));
+  if(!/^1[34]\d\d\/\d\d\/\d\d$/.test(c.date)) return null;
+  if(!c.time&&c.created){ const d=new Date(c.created); if(!isNaN(d)) c.time=pad(d.getHours())+':'+pad(d.getMinutes()); }
+  c.cost=Math.max(0,Number(r.cost)||0); c.fee=Math.max(0,Number(r.fee)||0);
+  c.cDebt=r.cDebt===true; c.tDebt=r.tDebt===true;
+  c.techId=typeof r.techId==='string'?r.techId:'';
+  c.sat=r.sat==='yes'||r.sat==='no'?r.sat:'';
+  return c;
+}
+function cleanTech(t){
+  if(!t||!t.id) return null;
+  return {id:String(t.id),name:norm(t.name),phone:norm(t.phone),addr:norm(t.addr),hidden:t.hidden===true};
+}
+function cleanCust(c){
+  if(!c||(!c.cName&&!c.cPhone)) return null;
+  return {id:String(c.id||newId()),cName:norm(c.cName),cPhone:norm(c.cPhone),cAddr:norm(c.cAddr)};
+}
+const newId=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+function linkTechs(list,roster){
+  list.forEach(c=>{
+    if(c.techId||!(c.tName||c.tPhone)) return;
+    let t=roster.find(x=>(phoneKey(c.tPhone)&&phoneKey(x.phone)===phoneKey(c.tPhone))||(!phoneKey(c.tPhone)&&key(c.tName)&&key(x.name)===key(c.tName)));
+    if(!t){ t={id:newId(),name:c.tName||c.tPhone,phone:c.tPhone,addr:c.tAddr,hidden:false}; roster.push(t); }
+    c.techId=t.id;
+  });
+}
+
+function store(next){ items=next; touch(); return true; }
+function storeTechs(next){ techs=next; touch(); return true; }
+function storeCusts(next){ extraCusts=next; touch(); return true; }
+function storeHiddenCusts(next){ hiddenCusts=next; touch(); return true; }
+
+function keep(){
+  try{ localStorage.setItem(CACHE,JSON.stringify({items,techs,extraCusts,hiddenCusts})); return true; }
+  catch(e){ alert('ذخیره در مرورگر انجام نشد! فوراً دکمه «پشتیبان‌گیری» را بزنید.'); return false; }
+}
+function mark(changed){
+  try{ changed?localStorage.setItem(CHANGED,'1'):localStorage.removeItem(CHANGED); }catch(e){}
+  showState();
+}
+let savingLock=false, toastTimer=null;
+function showToast(msg){
+  const t=$('toast'); if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function setStatus(msg){ if($('status')){ $('status').textContent=msg; $('status').hidden=!msg; } }
+function updateTabCounts(){
+  const activeCount=items.filter(c=>!c.endDate).length;
+  const doneCount=items.filter(c=>!!c.endDate).length;
+  const totalCount=items.length;
+  if($('cntActive')) $('cntActive').textContent='('+activeCount+')';
+  if($('cntDone')) $('cntDone').textContent='('+doneCount+')';
+  if($('cntReport')) $('cntReport').textContent='('+totalCount+')';
+}
+function showState(){
+  let changed=false;
+  try{ changed=!!localStorage.getItem(CHANGED); }catch(e){}
+  setStatus(changed?'تغییرات ذخیره شد — لطفاً پشتیبان‌گیری کنید':'');
+  updateTabCounts();
+}
+function touch(){ keep(); mark(true); }
+
+/* ---------- لیست مشتریان یکپارچه ---------- */
+function allCustomers(){
+  const map=new Map();
+  extraCusts.forEach(c=>{
+    const k=custKey(c); if(!k) return;
+    map.set(k,{key:k,cName:c.cName,cPhone:c.cPhone,cAddr:c.cAddr,jobs:[]});
+  });
+  items.forEach(c=>{
+    const k=custKey(c); if(!k) return;
+    if(!map.has(k)) map.set(k,{key:k,cName:c.cName,cPhone:c.cPhone,cAddr:c.cAddr,jobs:[]});
+    const entry=map.get(k);
+    if(c.cName) entry.cName=c.cName;
+    if(c.cPhone) entry.cPhone=c.cPhone;
+    if(c.cAddr) entry.cAddr=c.cAddr;
+    entry.jobs.push(c);
+  });
+  return [...map.values()].filter(c=>!hiddenCusts.includes(c.key)).sort((a,b)=>(a.cName||'').localeCompare(b.cName||'','fa'));
+}
+function fillCustSelects(){
+  const list=allCustomers();
+  const fill=(id,first)=>{
+    const old=$(id).value;
+    $(id).replaceChildren(new Option(first,''),...list.map(c=>new Option((c.cName||'بدون نام')+(c.cPhone?' — '+ltr(c.cPhone):''),c.key)));
+    $(id).value=list.some(c=>c.key===old)?old:'';
+  };
+  fill('pickCust','— مشتری جدید (یا انتخاب از لیست) —');
+  fill('rCust','— انتخاب کنید —');
+}
+$('pickCust').onchange=()=>{
+  const c=allCustomers().find(x=>x.key===$('pickCust').value);
+  if(!c) return;
+  $('cName').value=c.cName||'';
+  $('cPhone').value=c.cPhone||'';
+  $('cAddr').value=c.cAddr||'';
+  dirty=true; fitAll(); refresh();
+};
+
+function fillTechSelects(forceId){
+  const set=(id,first,list,preferred)=>{
+    const old=preferred!==undefined?preferred:$(id).value;
+    $(id).replaceChildren(new Option(first,''),...list.map(t=>new Option(t.name+(t.hidden?' (حذف‌شده)':''),t.id)));
+    $(id).value=list.some(t=>t.id===old)?old:'';
+  };
+  const current=forceId!==undefined?forceId:$('techId').value;
+  const visible=techs.filter(t=>!t.hidden||t.id===current);
+  set('techId','— انتخاب کنید —',visible,current);
+  if(current&&$('techId').value!==current){
+    const found=techs.find(t=>t.id===current);
+    if(found){
+      $('techId').append(new Option(found.name+(found.hidden?' (حذف‌شده)':''),found.id));
+      $('techId').value=found.id;
+    }
+  }
+  set('fTech','همه',techs);
+  set('rTech','— انتخاب کنید —',techs);
+}
+function fillTech(){
+  const t=techs.find(x=>x.id===$('techId').value);
+  if(!t) return;
+  $('tName').value=t.name||'';
+  $('tAddr').value=t.addr||'';
+  $('tPhone').value=t.phone||'';
+  fit($('tAddr'));
+}
+function fit(e){
+  if(!e) return;
+  if(e.tagName==='TEXTAREA'){
+    e.style.height='auto';
+    if(e.scrollHeight) e.style.height=Math.min(e.scrollHeight+4,180)+'px';
+  }
+}
+const fitAll=()=>document.querySelectorAll('#formView textarea').forEach(fit);
+
+/* ---------- فرم ---------- */
+function setDate(id,v){
+  $(id).dataset.value=v||'';
+  if(id==='date') $(id).value=v?dayText(v):'';
+  else $(id).value=v||'';
+}
+function updateWaitAndSat(){
+  const d1=$('date').dataset.value, d2=$('endDate').dataset.value;
+  const wd=diffDays(d1,d2);
+  $('waitDays').value=(wd!==''&&!isNaN(wd))?(wd+' روز'):'';
+  const hasEnd=!!d2;
+  $('satBox').classList.toggle('disabled',!hasEnd);
+  document.querySelectorAll('input[name=sat]').forEach(r=>r.disabled=!hasEnd);
+  $('satHint').textContent=hasEnd?'':'(پس از درج تاریخ پایان خدمات فعال می‌شود)';
+  if(!hasEnd){
+    const empty=document.querySelector('input[name=sat][value=""]');
+    if(empty) empty.checked=true;
+  }
+}
+function formData(){
+  const old=items.find(x=>x.id===editing);
+  const c={id:editing||newId(),created:old?old.created:Date.now()};
+  const t=techs.find(x=>x.id===$('techId').value);
+  c.techId=t?t.id:'';
+  c.tName=norm($('tName').value)||(t?t.name:'');
+  c.tPhone=norm($('tPhone').value)||(t?t.phone:'');
+  c.tAddr=norm($('tAddr').value)||(t?t.addr:'');
+  TEXT.filter(f=>!['tName','tAddr','tPhone'].includes(f)).forEach(f=>{
+    const node=$(f);
+    if(!node) return;
+    if(['date','startDate','endDate','cSettleDate','tSettleDate'].includes(f)) c[f]=node.dataset.value||'';
+    else c[f]=norm(node.value);
+  });
+  c.sat=c.endDate?(document.querySelector('input[name=sat]:checked')?.value||''):'';
+  c.cost=amount($('cost').value); c.fee=amount($('fee').value);
+  c.cDebt=$('cDebt').checked; c.tDebt=$('tDebt').checked;
+  return c;
+}
+function showDebt(id,list,field){
+  const total=list.reduce((t,x)=>t+x[field],0);
+  $(id).textContent=total?money(total)+' تومان':'ندارد';
+  $(id).classList.toggle('red',total>0);
+}
+function refresh(){
+  updateWaitAndSat();
+  const c=formData(), others=items.filter(x=>x.id!==c.id);
+  showDebt('cOwe',others.filter(x=>x.cDebt&&(same(x,c,'cPhone',phoneKey)||same(x,c,'cName',key)||same(x,c,'cAddr',key))),'cost');
+  showDebt('tOwe',others.filter(x=>x.tDebt&&c.techId&&x.techId===c.techId),'fee');
+  $('cHist').textContent=custCount(c)+' کار قبلی';
+  $('tHist').textContent=techCount(c)+' سرویس';
+  $('tSat').textContent=c.techId?satText(c.techId):'—';
+  $('cost').classList.toggle('debt',c.cDebt);
+  $('fee').classList.toggle('debt',c.tDebt);
+}
+function reset(){
+  editing=null; dirty=false; $('formView').reset();
+  setDate('date',today()); $('time').value=nowTime();
+  setDate('startDate',''); setDate('endDate','');
+  setDate('cSettleDate',''); setDate('tSettleDate','');
+  $('techId').value=''; $('pickCust').value=''; $('tName').value=''; $('tPhone').value=''; $('tAddr').value='';
+  fillTechSelects(''); fillCustSelects(); fitAll();
+  $('save').textContent='ذخیره در لیست';
+  suggestions(); refresh();
+}
+function suggestions(){
+  $('types').replaceChildren(...[...new Set(items.map(x=>x.type).filter(Boolean))].map(v=>{const o=document.createElement('option'); o.value=v; return o;}));
+}
+function edit(c){
+  if(dirty&&!confirm('تغییرات ذخیره‌نشده فرم پاک شود؟')) return;
+  editing=c.id;
+  TEXT.forEach(f=>{ if($(f)&&!['date','startDate','endDate','cSettleDate','tSettleDate'].includes(f)) $(f).value=c[f]||''; });
+  setDate('date',c.date); $('time').value=c.time||'';
+  setDate('startDate',c.startDate||''); setDate('endDate',c.endDate||'');
+  setDate('cSettleDate',c.cSettleDate||''); setDate('tSettleDate',c.tSettleDate||'');
+  fillTechSelects(c.techId||'');
+  fillTech();
+  const radio=document.querySelector('input[name=sat][value="'+(c.endDate?c.sat:'')+'"]');
+  if(radio) radio.checked=true;
+  $('cost').value=c.cost?money(c.cost):''; $('fee').value=c.fee?money(c.fee):'';
+  $('cDebt').checked=c.cDebt; $('tDebt').checked=c.tDebt;
+  $('save').textContent='ثبت تغییرات'; dirty=false;
+  refresh(); switchTab('form'); fitAll(); scrollTo(0,0);
+}
+
+/* ---------- سوئیچ بین ۷ تب ---------- */
+function switchTab(name){
+  activeTab=name;
+  document.querySelectorAll('#navTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  $('formView').hidden=name!=='form';
+  $('listView').hidden=!['active','done','report'].includes(name);
+  $('reportExtras').hidden=name!=='report';
+  $('customersView').hidden=name!=='customers';
+  $('techsView').hidden=name!=='techs';
+  $('dashboardView').hidden=name!=='dashboard';
+  if(['active','done','report'].includes(name)) renderList();
+  else if(name==='customers') renderCustomersTab();
+  else if(name==='techs') renderTechsTab();
+  else if(name==='dashboard') renderDashboard();
+  else fitAll();
+}
+document.querySelectorAll('#navTabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+/* ---------- لیست و جداول سفارشات ---------- */
+function filtered(){
+  const from=$('fFrom').dataset.value||'', to=$('fTo').dataset.value||'', debt=$('fDebt').value;
+  const has=(v,q,fn)=>!fn($(q).value)||fn(v).includes(fn($(q).value));
+  return items.filter(c=>{
+    if(activeTab==='active'&&c.endDate) return false;
+    if(activeTab==='done'&&!c.endDate) return false;
+    return (!from||c.date>=from)&&(!to||c.date<=to)
+      &&has(c.cName,'fCName',key)&&has(c.cPhone,'fCPhone',phoneKey)
+      &&(!$('fTech').value||c.techId===$('fTech').value)&&has(c.tPhone,'fTPhone',phoneKey)
+      &&(!debt||(debt==='c'&&c.cDebt)||(debt==='t'&&c.tDebt)||(debt==='any'&&(c.cDebt||c.tDebt))||(debt==='none'&&!c.cDebt&&!c.tDebt));
+  }).sort(newest);
+}
+function sumCards(list,extra){
+  const total=(f,flag,debt)=>list.filter(c=>c[flag]===debt).reduce((s,c)=>s+c[f],0);
+  const box=el('div',undefined,'sums');
+  box.append(...[
+    ['تعداد سرویس',list.length],...(extra||[]),
+    ['دریافتی از مشتریان',money(total('cost','cDebt',false))],
+    ['بدهی مشتریان',money(total('cost','cDebt',true)),true],
+    ['کمیسیون دریافت‌شده',money(total('fee','tDebt',false))],
+    ['بدهی کمیسیون',money(total('fee','tDebt',true)),true]
+  ].map(([title,v,red])=>{const d=el('div',title,'sum'+(red?' red':'')); d.append(el('b',v)); return d;}));
+  return box;
+}
+function actions(c){
+  const td=el('td'), ed=el('button','ویرایش'), rm=el('button','حذف','red');
+  ed.onclick=()=>edit(c);
+  rm.onclick=e=>{
+    if(!confirm('سرویس «'+c.cName+'» حذف شود؟')) return;
+    const next=items.filter(x=>x.id!==c.id);
+    if(!store(next)) return;
+    const tr=e.currentTarget.closest('tr');
+    if(tr) tr.remove();
+    if(editing===c.id) reset(); else refresh();
+    renderList();
+  };
+  td.append(ed,rm); return td;
+}
+function makeTable(list,withActions){
+  const table=el('table'), head=el('tr'), body=el('tbody'), thead=el('thead');
+  ['#','ثبت سفارش','مشتری','سابقه','سرویس و مشکل','سرویس‌کار','خدمات انجام شده','انتظار','هزینه / تسویه','کمیسیون / تسویه',...(withActions?['عملیات']:[])].forEach(h=>head.append(el('th',h)));
+  list.forEach((c,i)=>{
+    const tr=el('tr');
+    const wd=diffDays(c.date,c.endDate);
+    const workDates=lines(c.startDate&&('شروع: '+c.startDate),c.endDate&&('پایان: '+c.endDate));
+    tr.append(
+      el('td',i+1,'num'),
+      el('td',lines(WEEK[weekday(c.date)],c.date,c.time&&('ساعت '+c.time))),
+      el('td',lines(c.cName,ltr(c.cPhone),c.cAddr)),
+      el('td',custCount(c),'num'),
+      el('td',lines(c.type,c.problem)),
+      el('td',lines(c.tName,ltr(c.tPhone),(c.tName||c.tPhone)&&('سابقه: '+techCount(c)),satLabel(c.sat))),
+      el('td',lines(workDates,c.work,c.replaced&&('تعویض: '+c.replaced),c.repaired&&('تعمیر: '+c.repaired))),
+      el('td',wd!==''?(wd+' روز'):'—','num'),
+      el('td',lines(money(c.cost),c.cSettleDate&&('تسویه: '+c.cSettleDate)),'money'+(c.cDebt?' red':'')),
+      el('td',lines(money(c.fee),c.tSettleDate&&('تسویه: '+c.tSettleDate)),'money'+(c.tDebt?' red':''))
+    );
+    if(withActions) tr.append(actions(c));
+    body.append(tr);
+  });
+  thead.append(head); table.append(thead,body);
+  const box=el('div',undefined,'table'); box.append(table); return box;
+}
+function renderList(){
+  fillTechSelects(); fillCustSelects(); renderDbBar();
+  const list=filtered();
+  $('sums').replaceWith(Object.assign(sumCards(list),{id:'sums'}));
+  $('listTable').replaceChildren(makeTable(list,true));
+  if(activeTab==='report'){ renderResume(); renderCustReport(); }
+}
+
+/* ---------- تب ۵: مشتریان ---------- */
+function renderCustomersTab(){
+  const q=key($('cfQuery').value), d=$('cfDebt').value;
+  let list=allCustomers().map(c=>{
+    const paid=c.jobs.filter(x=>!x.cDebt).reduce((s,x)=>s+x.cost,0);
+    const debt=c.jobs.filter(x=>x.cDebt).reduce((s,x)=>s+x.cost,0);
+    return {...c,count:c.jobs.length,paid,debt};
+  }).filter(c=>{
+    const matchQ=!q||key(c.cName).includes(q)||phoneKey(c.cPhone).includes(phoneKey($('cfQuery').value))||key(c.cAddr).includes(q);
+    const matchD=!d||(d==='debt'&&c.debt>0)||(d==='clear'&&c.debt===0);
+    return matchQ&&matchD;
+  });
+  const totalPaid=list.reduce((s,c)=>s+c.paid,0), totalDebt=list.reduce((s,c)=>s+c.debt,0);
+  $('custSums').replaceChildren(
+    ...[['تعداد مشتریان',list.length],['جمع مبالغ پرداخت‌شده',money(totalPaid)],['جمع بدهی مشتریان',money(totalDebt),true]]
+      .map(([t,v,red])=>{const box=el('div',t,'sum'+(red?' red':'')); box.append(el('b',v)); return box;})
+  );
+  const table=el('table',undefined,'compact'), thead=el('thead'), trH=el('tr'), body=el('tbody');
+  ['#','نام مشتری','شماره تماس','آدرس','تعداد سفارشات','مبلغ پرداخت‌شده','مقدار بدهی','عملیات'].forEach(h=>trH.append(el('th',h)));
+  list.forEach((c,i)=>{
+    const tr=el('tr');
+    const ops=el('td'), btnNew=el('button','ثبت سفارش'), btnDel=el('button','حذف','red');
+    btnNew.onclick=()=>{
+      reset();
+      $('cName').value=c.cName||''; $('cPhone').value=c.cPhone||''; $('cAddr').value=c.cAddr||'';
+      refresh(); switchTab('form'); fitAll();
+    };
+    btnDel.onclick=()=>{
+      if(!confirm('مشتری «'+(c.cName||c.cPhone||'بدون نام')+'» از لیست مشتریان حذف شود؟ سوابق سفارشات در گزارش کلی باقی می‌ماند.')) return;
+      extraCusts=extraCusts.filter(x=>custKey(x)!==c.key);
+      if(!hiddenCusts.includes(c.key)) hiddenCusts=[...hiddenCusts,c.key];
+      touch();
+      fillCustSelects(); renderCustomersTab();
+      showToast('مشتری از لیست حذف شد');
+    };
+    ops.append(btnNew,btnDel);
+    tr.append(el('td',i+1,'num'),el('td',c.cName||'—'),el('td',ltr(c.cPhone)||'—'),el('td',c.cAddr||'—'),
+      el('td',c.count,'num'),el('td',money(c.paid),'money'),el('td',money(c.debt),'money'+(c.debt?' red':'')),ops);
+    body.append(tr);
+  });
+  thead.append(trH); table.append(thead,body);
+  const box=el('div',undefined,'table'); box.append(table);
+  $('custTable').replaceChildren(box);
+}
+['cfQuery','cfDebt'].forEach(id=>$(id).oninput=renderCustomersTab);
+$('addCustBtn').onclick=()=>{ $('cmName').value=''; $('cmPhone').value=''; $('cmAddr').value=''; $('custModal').hidden=false; };
+$('cmClose').onclick=()=>$('custModal').hidden=true;
+$('cmSave').onclick=()=>{
+  const c=cleanCust({cName:$('cmName').value,cPhone:$('cmPhone').value,cAddr:$('cmAddr').value});
+  if(!c) return alert('نام یا شماره تماس مشتری را وارد کنید');
+  const k=custKey(c);
+  if(k&&hiddenCusts.includes(k)) hiddenCusts=hiddenCusts.filter(x=>x!==k);
+  storeCusts([...extraCusts.filter(x=>custKey(x)!==k),c]);
+  $('custModal').hidden=true;
+  fillCustSelects(); renderCustomersTab();
+};
+
+/* ---------- تب ۶: سرویس‌کاران ---------- */
+function renderTechsTab(){
+  const q=key($('tfQuery').value), d=$('tfDebt').value;
+  let list=techs.filter(t=>!t.hidden).map(t=>{
+    const jobs=items.filter(x=>x.techId===t.id);
+    const paid=jobs.filter(x=>!x.tDebt).reduce((s,x)=>s+x.fee,0);
+    const debt=jobs.filter(x=>x.tDebt).reduce((s,x)=>s+x.fee,0);
+    return {...t,count:jobs.length,paid,debt,sat:satText(t.id)};
+  }).filter(t=>{
+    const matchQ=!q||key(t.name).includes(q)||phoneKey(t.phone).includes(phoneKey($('tfQuery').value))||key(t.addr).includes(q);
+    const matchD=!d||(d==='debt'&&t.debt>0)||(d==='clear'&&t.debt===0);
+    return matchQ&&matchD;
+  });
+  const totalPaid=list.reduce((s,t)=>s+t.paid,0), totalDebt=list.reduce((s,t)=>s+t.debt,0);
+  $('techSums').replaceChildren(
+    ...[['تعداد سرویس‌کاران',list.length],['کمیسیون پرداخت‌شده',money(totalPaid)],['بدهی کمیسیون',money(totalDebt),true]]
+      .map(([t,v,red])=>{const box=el('div',t,'sum'+(red?' red':'')); box.append(el('b',v)); return box;})
+  );
+  const table=el('table',undefined,'compact'), thead=el('thead'), trH=el('tr'), body=el('tbody');
+  ['#','نام سرویس‌کار','شماره تماس','آدرس','تعداد کارها','رضایت','کمیسیون پرداخت‌شده','بدهی کمیسیون','عملیات'].forEach(h=>trH.append(el('th',h)));
+  list.forEach((t,i)=>{
+    const tr=el('tr');
+    const ops=el('td'), ed=el('button','ویرایش'), rm=el('button','حذف','red');
+    ed.onclick=()=>{ techForm(t); techList(); $('techModal').hidden=false; };
+    rm.onclick=()=>{
+      if(!confirm('سرویس‌کار «'+t.name+'» حذف شود؟ سوابق او باقی می‌ماند.')) return;
+      if(storeTechs(techs.map(x=>x.id===t.id?{...x,hidden:true}:x))){
+        if($('techId').value===t.id&&!editing){ $('techId').value=''; fillTech(); }
+        fillTechSelects(); refresh(); renderTechsTab();
+        showToast('سرویس‌کار حذف شد');
+      }
+    };
+    ops.append(ed,rm);
+    tr.append(el('td',i+1,'num'),el('td',t.name),el('td',ltr(t.phone)||'—'),el('td',t.addr||'—'),
+      el('td',t.count,'num'),el('td',t.sat),el('td',money(t.paid),'money'),el('td',money(t.debt),'money'+(t.debt?' red':'')),ops);
+    body.append(tr);
+  });
+  thead.append(trH); table.append(thead,body);
+  const box=el('div',undefined,'table'); box.append(table);
+  $('techTable').replaceChildren(box);
+}
+['tfQuery','tfDebt'].forEach(id=>$(id).oninput=renderTechsTab);
+$('addTechBtn').onclick=()=>{ techForm(); techList(); $('techModal').hidden=false; };
+
+/* ---------- تب ۷: داشبورد و نمودار میله‌ای ---------- */
+function defaultDashRange(){
+  const y=parts(today())[0];
+  setDate('dFrom',y+'/01/01');
+  setDate('dTo',y+'/12/'+monthLength(y,12));
+}
+const dashSeries={count:true,rev:true,feePaid:true,feeDebt:true};
+document.querySelectorAll('#dashLegend .leg-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    const k=btn.dataset.series;
+    dashSeries[k]=!dashSeries[k];
+    btn.classList.toggle('off',!dashSeries[k]);
+    renderDashboard();
+  };
+});
+function renderDashboard(){
+  if(!$('dFrom').dataset.value) defaultDashRange();
+  const from=$('dFrom').dataset.value, to=$('dTo').dataset.value;
+  const list=items.filter(c=>(!from||c.date>=from)&&(!to||c.date<=to));
+  const map=new Map();
+  let curY=parts(from)[0], curM=parts(from)[1];
+  const endY=parts(to)[0], endM=parts(to)[1];
+  let guard=0;
+  while((curY<endY||(curY===endY&&curM<=endM))&&guard<36){
+    const k=curY+'/'+pad(curM);
+    map.set(k,{label:MONTHS[curM-1]+' '+curY,count:0,rev:0,feePaid:0,feeDebt:0});
+    curM++; if(curM>12){ curM=1; curY++; }
+    guard++;
+  }
+  list.forEach(c=>{
+    const mk=c.date.slice(0,7);
+    if(!map.has(mk)) map.set(mk,{label:mk,count:0,rev:0,feePaid:0,feeDebt:0});
+    const m=map.get(mk);
+    m.count++;
+    if(!c.cDebt) m.rev+=c.cost;
+    if(!c.tDebt) m.feePaid+=c.fee; else m.feeDebt+=c.fee;
+  });
+  const rows=[...map.values()];
+  const maxCount=Math.max(1,...rows.map(r=>r.count));
+  const maxRev=Math.max(1,...rows.map(r=>r.rev));
+  const maxFeeP=Math.max(1,...rows.map(r=>r.feePaid));
+  const maxFeeD=Math.max(1,...rows.map(r=>r.feeDebt));
+
+  const tRev=rows.reduce((s,r)=>s+r.rev,0), tFeeP=rows.reduce((s,r)=>s+r.feePaid,0), tFeeD=rows.reduce((s,r)=>s+r.feeDebt,0);
+  $('dashSums').replaceChildren(
+    ...[['تعداد سفارشات بازه',list.length],['کل دریافتی از مشتریان',money(tRev)],['کل کمیسیون دریافت‌شده',money(tFeeP)],['کل بدهی کمیسیون',money(tFeeD),true]]
+      .map(([t,v,red])=>{const box=el('div',t,'sum'+(red?' red':'')); box.append(el('b',v)); return box;})
+  );
+
+  const gridBox=el('div',undefined,'bars-grid');
+  rows.forEach(r=>{
+    const col=el('div',undefined,'month-col');
+    const grp=el('div',undefined,'bar-group');
+    const mkBar=(hPct,color,tip)=>{
+      const b=el('div',undefined,'bar');
+      b.style.height=Math.max(2,Math.round(hPct))+'%';
+      b.style.background=color;
+      b.dataset.tip=tip;
+      return b;
+    };
+    if(dashSeries.count) grp.append(mkBar(r.count/maxCount*100,'#0b5c94','سفارشات: '+r.count));
+    if(dashSeries.rev) grp.append(mkBar(r.rev/maxRev*100,'#16793e','دریافتی مشتری: '+money(r.rev)));
+    if(dashSeries.feePaid) grp.append(mkBar(r.feePaid/maxFeeP*100,'#1393a8','کمیسیون دریافتی: '+money(r.feePaid)));
+    if(dashSeries.feeDebt) grp.append(mkBar(r.feeDebt/maxFeeD*100,'#c62828','بدهی کمیسیون: '+money(r.feeDebt)));
+    col.append(grp,el('div',r.label,'month-label'));
+    gridBox.append(col);
+  });
+  $('dashChart').replaceChildren(gridBox);
+}
+$('dReset').onclick=()=>{ defaultDashRange(); renderDashboard(); };
+$('dashPdf').onclick=()=>{
+  const from=$('dFrom').dataset.value||'—', to=$('dTo').dataset.value||'—';
+  const sumsClone=$('dashSums').cloneNode(true);
+  const legendClone=el('div',undefined,'chart-legend');
+  document.querySelectorAll('#dashLegend .leg-btn').forEach(btn=>{
+    if(btn.classList.contains('off')) return;
+    const dot=btn.querySelector('.dot');
+    const item=el('span');
+    const d=el('i',undefined,'dot');
+    if(dot) d.style.background=dot.style.background;
+    item.append(d,document.createTextNode(' '+btn.textContent.trim()));
+    legendClone.append(item);
+  });
+  const chartWrap=el('div',undefined,'dash-print-wrap');
+  const chartClone=$('dashChart').cloneNode(true);
+  chartWrap.append(legendClone,chartClone);
+  printDoc('گزارش و نمودار داشبورد',[
+    el('p','بازه زمانی: '+from+' تا '+to),
+    sumsClone,
+    el('h3','نمودار ماهانه'),
+    chartWrap
+  ]);
+};
+
+/* ---------- رزومه سرویس‌کار و گزارش مشتری ---------- */
+const jobsOf=id=>items.filter(c=>c.techId===id).sort(newest);
+function resumeNodes(t,withActions){
+  const jobs=jobsOf(t.id), types={};
+  jobs.forEach(c=>{ const k=c.type||'نامشخص'; types[k]=(types[k]||0)+1; });
+  const info=el('p',lines('شماره تماس: '+(ltr(t.phone)||'—'),'آدرس: '+(t.addr||'—'),
+    'اولین سرویس: '+(jobs.length?jobs[jobs.length-1].date:'—')+'   آخرین سرویس: '+(jobs.length?jobs[0].date:'—'),
+    'رضایت مشتریان: '+satText(t.id),
+    'انواع سرویس: '+(Object.entries(types).map(([k,n])=>k+' ('+n+')').join('، ')||'—')));
+  info.style.whiteSpace='pre-line';
+  return [el('h3','رزومه سرویس‌کار: '+t.name), info, sumCards(jobs,[['درصد رضایت',satisfaction(t.id).text]]), makeTable(jobs,withActions)];
+}
+function renderResume(){
+  const t=techs.find(x=>x.id===resumeId);
+  $('resume').hidden=!t;
+  if(!t) return $('resume').replaceChildren();
+  const bar=el('div',undefined,'actions'), pr=el('button','PDF رزومه','primary'), close=el('button','بستن');
+  pr.onclick=()=>printResume(t);
+  close.onclick=()=>{ resumeId=''; renderResume(); };
+  bar.append(pr,close);
+  $('resume').replaceChildren(bar,...resumeNodes(t,true));
+}
+function renderCustReport(){
+  const r=custId&&custNodes(custId);
+  $('custReport').hidden=!r;
+  if(!r) return $('custReport').replaceChildren();
+  const bar=el('div',undefined,'actions'), pr=el('button','PDF گزارش مشتری','primary'), close=el('button','بستن');
+  pr.onclick=()=>printCustomer(custId);
+  close.onclick=()=>{ custId=''; renderCustReport(); };
+  bar.append(pr,close);
+  $('custReport').replaceChildren(bar,...r.nodes);
+}
+function custNodes(id){
+  const jobs=items.filter(c=>custKey(c)===id).sort(newest);
+  if(!jobs.length) return null;
+  const last=jobs[0], sum=a=>money(a.reduce((t,c)=>t+c.cost,0));
+  const info=el('p',lines('مشتری: '+(last.cName||'—'),'تلفن: '+(ltr(last.cPhone)||'—'),'آدرس: '+(last.cAddr||'—')));
+  info.style.whiteSpace='pre-line';
+  const cards=el('div',undefined,'sums');
+  [['تعداد خدمات',jobs.length],['جمع هزینه',sum(jobs)],['پرداخت‌شده',sum(jobs.filter(c=>!c.cDebt))],['بدهی',sum(jobs.filter(c=>c.cDebt)),true]]
+    .forEach(([t,v,red])=>{ const d=el('div',t,'sum'+(red?' red':'')); d.append(el('b',v)); cards.append(d); });
+  return {name:last.cName||last.cPhone, nodes:[el('h3','سابقه خدمات مشتری'),info,cards,makeTable(jobs,false)]};
+}
+$('showResume').onclick=()=>{ if(!$('rTech').value) return alert('یک سرویس‌کار انتخاب کنید'); resumeId=$('rTech').value; renderResume(); };
+$('showCust').onclick=()=>{ if(!$('rCust').value) return alert('یک مشتری انتخاب کنید'); custId=$('rCust').value; renderCustReport(); };
+
+/* ---------- چاپ و PDF (فقط با لوگوی BSM) ---------- */
+function grid(head,rows,widths){
+  const t=el('table'), cg=el('colgroup'), body=el('tbody');
+  widths.forEach(w=>{ const c=el('col'); c.style.width=w+'%'; cg.append(c); });
+  t.append(cg);
+  if(head){ const th=el('thead'), tr=el('tr'); head.forEach(h=>tr.append(el('th',h))); th.append(tr); t.append(th); }
+  rows.forEach(r=>{ const tr=el('tr'); r.forEach(v=>tr.append(el('td',v))); body.append(tr); });
+  t.append(body); return t;
+}
+const pay=(n,debt,sDate)=>lines(money(n)+(debt?' (بدهکار)':''),sDate&&('تسویه: '+sDate));
+const workText=c=>lines(c.startDate&&('شروع: '+c.startDate),c.endDate&&('پایان: '+c.endDate),c.work,c.replaced&&('تعویض: '+c.replaced),c.repaired&&('تعمیر: '+c.repaired));
+const totals=(list,f,flag,debt)=>money(list.filter(c=>c[flag]===debt).reduce((t,c)=>t+c[f],0));
+function printDoc(title,nodes){
+  const stamp='تاریخ چاپ: '+dayText(today())+' — ساعت '+nowTime();
+  const pHead=el('div',undefined,'print-head');
+  const logoWrap=el('div'); logoWrap.innerHTML=BSM_LOGO_SVG;
+  logoWrap.style.display='flex'; logoWrap.style.alignItems='center'; logoWrap.style.gap='6px';
+  logoWrap.append(el('strong','BSM'));
+  pHead.append(logoWrap,el('p',stamp));
+  $('print').replaceChildren(pHead,el('h2',title),...nodes);
+  document.title='BSM '+title+' '+today().replace(/\//g,'-');
+  setTimeout(()=>window.print(),100);
+}
+function printCustomer(id){
+  const jobs=items.filter(c=>custKey(c)===id).sort(newest), last=jobs[0];
+  if(!last) return;
+  printDoc('گزارش خدمات مشتری',[
+    el('h3','اطلاعات مشتری'),
+    grid(null,[['نام',last.cName],['تلفن',ltr(last.cPhone)],['آدرس',last.cAddr],['تعداد سفارش',jobs.length],
+      ['جمع هزینه (تومان)',money(jobs.reduce((t,c)=>t+c.cost,0))],['بدهی (تومان)',totals(jobs,'cost','cDebt',true)]],[25,75]),
+    el('h3','کارها و سفارشات'),
+    grid(['#','تاریخ ثبت','خدمات درخواستی','خدمات انجام‌شده','سرویس‌کار','مبلغ / تسویه'],
+      jobs.map((c,i)=>[i+1,lines(c.date,c.time),lines(c.type,c.problem),workText(c),c.tName,pay(c.cost,c.cDebt,c.cSettleDate)]),[6,14,20,29,15,16])
+  ]);
+}
+function printList(list,title,info){
+  printDoc(title,[...info,
+    el('h3','سفارشات'),
+    grid(['#','ثبت سفارش','مشتری','خدمات انجام‌شده','سرویس‌کار','هزینه','کمیسیون'],
+      list.map((c,i)=>[i+1,lines(c.date,c.time),lines(c.cName,ltr(c.cPhone),c.cAddr),lines(c.type,c.problem,workText(c)),
+        lines(c.tName,ltr(c.tPhone)),pay(c.cost,c.cDebt,c.cSettleDate),pay(c.fee,c.tDebt,c.tSettleDate)]),[5,13,19,25,14,12,12]),
+    el('h3','جمع مبالغ (تومان)'),
+    grid(null,[['تعداد سرویس',list.length],['دریافتی از مشتریان',totals(list,'cost','cDebt',false)],['بدهی مشتریان',totals(list,'cost','cDebt',true)],
+      ['کمیسیون دریافت‌شده',totals(list,'fee','tDebt',false)],['بدهی کمیسیون',totals(list,'fee','tDebt',true)]],[50,50])
+  ]);
+}
+function printResume(t){
+  printList(jobsOf(t.id),'رزومه سرویس‌کار',[el('h3','اطلاعات سرویس‌کار'),
+    grid(null,[['نام',t.name],['تلفن',ltr(t.phone)],['آدرس',t.addr],['رضایت مشتریان',satText(t.id)]],[25,75])]);
+}
+window.onafterprint=()=>{ document.title='BSM'; };
+$('pdf').onclick=()=>{
+  const ttl=activeTab==='active'?'سرویس‌های در حال انجام':activeTab==='done'?'سرویس‌های انجام شده':'گزارش کلی سرویس‌ها';
+  printList(filtered(),ttl,[]);
+};
+
+/* ---------- مدیریت سرویس‌کاران ---------- */
+let mId='';
+function techForm(t){
+  mId=t?t.id:'';
+  $('mName').value=t?t.name:''; $('mPhone').value=t?t.phone:''; $('mAddr').value=t?t.addr:'';
+  $('mSave').textContent=t?'ثبت تغییرات':'افزودن';
+}
+function techList(){
+  $('mList').replaceChildren(...techs.filter(t=>!t.hidden).map(t=>{
+    const row=el('div',undefined,'row'), ed=el('button','ویرایش'), rm=el('button','حذف','red');
+    ed.type=rm.type='button';
+    ed.onclick=()=>{ techForm(t); $('mName').focus(); };
+    rm.onclick=()=>{
+      if(!confirm('«'+t.name+'» حذف شود؟ سوابق او باقی می‌ماند.')) return;
+      if(storeTechs(techs.map(x=>x.id===t.id?{...x,hidden:true}:x))){
+        if($('techId').value===t.id&&!editing){ $('techId').value=''; fillTech(); }
+        techForm(); techList(); fillTechSelects(); refresh();
+        if(activeTab==='techs') renderTechsTab();
+      }
+    };
+    row.append(el('span',lines(t.name,ltr(t.phone))),ed,rm); return row;
+  }));
+}
+function saveTech(){
+  const isNew=!mId;
+  const t={id:mId||newId(),name:norm($('mName').value),phone:norm($('mPhone').value),addr:norm($('mAddr').value),hidden:false};
+  if(!t.name) return alert('نام سرویس‌کار را وارد کنید');
+  const next=techs.some(x=>x.id===t.id)?techs.map(x=>x.id===t.id?t:x):[...techs,t];
+  if(!storeTechs(next)) return;
+  items=items.map(c=>c.techId===t.id?{...c,tName:t.name,tPhone:t.phone,tAddr:t.addr}:c);
+  keep(); mark(true);
+  const selectedId=isNew?t.id:$('techId').value;
+  fillTechSelects(selectedId);
+  $('techId').value=selectedId;
+  if(isNew) dirty=true;
+  fillTech(); refresh(); techForm(); techList();
+  $('techModal').hidden=true;
+  if(activeTab==='techs') renderTechsTab();
+}
+$('manage').onclick=()=>{ techForm(); techList(); $('techModal').hidden=false; };
+$('mClose').onclick=()=>$('techModal').hidden=true;
+$('mNew').onclick=()=>techForm();
+$('mSave').onclick=saveTech;
+
+/* ---------- تقویم شمسی ---------- */
+let target, view;
+function openCal(id){
+  target=id; view=parts($(id).dataset.value||today()).slice(0,2);
+  drawCal(); $('modal').hidden=false;
+}
+function drawCal(){
+  const [y,m]=view, now=parts(today())[0];
+  $('month').replaceChildren(...MONTHS.map((n,i)=>new Option(n,i+1)));
+  const years=[]; for(let i=Math.min(y,now-10);i<=Math.max(y,now+2);i++) years.push(new Option(i,i));
+  $('year').replaceChildren(...years);
+  $('month').value=m; $('year').value=y;
+  const cells=WEEK.map(w=>el('b',w==='پنجشنبه'?'پ':w[0]));
+  for(let i=weekday(fmt(y,m,1));i>0;i--) cells.push(el('span'));
+  for(let d=1;d<=monthLength(y,m);d++){
+    const v=fmt(y,m,d), b=el('button',d); b.type='button';
+    if(weekday(v)===6) b.classList.add('fri');
+    if(v===$(target).dataset.value) b.classList.add('sel');
+    if(v===today()) b.classList.add('today');
+    b.onclick=()=>pick(v); cells.push(b);
+  }
+  $('days').replaceChildren(...cells);
+}
+function pick(v){
+  setDate(target,v); $('modal').hidden=true;
+  if(['date','startDate','endDate','cSettleDate','tSettleDate'].includes(target)){ dirty=true; refresh(); }
+  else if(['dFrom','dTo'].includes(target)) renderDashboard();
+  else renderList();
+}
+function move(n){ let [y,m]=view; m+=n; if(m<1){m=12;y--;} if(m>12){m=1;y++;} view=[y,m]; drawCal(); }
+['date','startDate','endDate','cSettleDate','tSettleDate','fFrom','fTo','dFrom','dTo'].forEach(id=>$(id).onclick=()=>openCal(id));
+$('clrStart').onclick=()=>{ setDate('startDate',''); dirty=true; refresh(); };
+$('clrEnd').onclick=()=>{ setDate('endDate',''); dirty=true; refresh(); };
+$('clrCSettle').onclick=()=>{ setDate('cSettleDate',''); dirty=true; refresh(); };
+$('clrTSettle').onclick=()=>{ setDate('tSettleDate',''); dirty=true; refresh(); };
+$('prev').onclick=()=>move(-1); $('next').onclick=()=>move(1);
+$('month').onchange=$('year').onchange=()=>{ view=[+$('year').value,+$('month').value]; drawCal(); };
+$('todayBtn').onclick=()=>pick(today());
+$('closeCal').onclick=()=>$('modal').hidden=true;
+
+/* ---------- رویدادهای فرم و فیلتر ---------- */
+$('formView').oninput=e=>{
+  dirty=true;
+  if(e.target.id==='cost'||e.target.id==='fee'){ const n=amount(e.target.value); e.target.value=n?money(n):''; }
+  if(e.target.id==='techId'){ if($('techId').value) fillTech(); }
+  if(e.target.tagName==='TEXTAREA') fit(e.target);
+  refresh();
+};
+$('formView').onsubmit=e=>{
+  e.preventDefault();
+  if(savingLock) return;
+  const c=formData();
+  if(!c.cName&&!c.cPhone) return alert('حداقل نام یا شماره تماس مشتری را وارد کنید');
+  if((c.cDebt&&!c.cost)||(c.tDebt&&!c.fee)) return alert('برای تیک بدهکار، مبلغ را وارد کنید');
+  savingLock=true;
+  $('save').disabled=true;
+  try{
+    const wasEditing=!!editing;
+    if(!c.techId&&(c.tName||c.tPhone)){
+      const existing=techs.find(t=>!t.hidden&&((phoneKey(c.tPhone)&&phoneKey(t.phone)===phoneKey(c.tPhone))||(!phoneKey(c.tPhone)&&key(c.tName)&&key(t.name)===key(c.tName))));
+      if(existing){
+        c.techId=existing.id;
+      }else{
+        const newT={id:newId(),name:c.tName||c.tPhone,phone:c.tPhone,addr:c.tAddr,hidden:false};
+        techs=[...techs,newT];
+        c.techId=newT.id;
+      }
+    }
+    const next=editing?items.map(x=>x.id===editing?c:x):[...items,c];
+    if(store(next)){
+      reset();
+      switchTab(c.endDate?'done':'active');
+      showToast(wasEditing?'تغییرات سفارش با موفقیت ثبت شد':'سفارش با موفقیت ثبت شد');
+    }
+  }finally{
+    savingLock=false;
+    $('save').disabled=false;
+  }
+};
+$('clear').onclick=()=>{ if(!dirty||confirm('فرم پاک شود؟')) reset(); };
+['fCName','fCPhone','fTech','fTPhone','fDebt'].forEach(id=>$(id).oninput=renderList);
+$('noFilter').onclick=()=>{ ['fCName','fCPhone','fTech','fTPhone','fDebt'].forEach(id=>$(id).value=''); setDate('fFrom',''); setDate('fTo',''); renderList(); };
+
+/* ---------- خروجی اکسل دوگانه (CSV / Excel عادی) ---------- */
+function download(name,content,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type})); a.download=name;
+  document.body.append(a); a.click(); a.remove();
+}
+function exportRows(){
+  const head=['تاریخ ثبت سفارش','ساعت ثبت','مشتری','تلفن مشتری','آدرس مشتری','سابقه مشتری','نوع سرویس','مشکل','سرویس‌کار','تلفن سرویس‌کار','آدرس سرویس‌کار','سابقه سرویس‌کار','تاریخ شروع خدمات','تاریخ پایان خدمات','مدت انتظار (روز)','کار انجام‌شده','تعویض','تعمیر','هزینه','تاریخ تسویه مشتری','مشتری بدهکار','کمیسیون','تاریخ تسویه کمیسیون','کمیسیون بدهکار','رضایت مشتری'];
+  const rows=filtered().map(c=>[
+    c.date,c.time,c.cName,c.cPhone,c.cAddr,custCount(c),c.type,c.problem,
+    c.tName,c.tPhone,c.tAddr,techCount(c),c.startDate,c.endDate,diffDays(c.date,c.endDate),
+    c.work,c.replaced,c.repaired,c.cost,c.cSettleDate,c.cDebt?'بله':'خیر',c.fee,c.tSettleDate,c.tDebt?'بله':'خیر',
+    c.sat==='yes'?'دارد':c.sat==='no'?'ندارد':''
+  ]);
+  return {head,rows};
+}
+$('exportBtn').onclick=e=>{ e.stopPropagation(); $('exportMenu').hidden=!$('exportMenu').hidden; };
+document.addEventListener('click',()=>{ $('exportMenu').hidden=true; });
+$('expCsv').onclick=()=>{
+  const {head,rows}=exportRows();
+  const cell=v=>{ let s=String(v??''); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+  download('BSM_services.csv','\uFEFF'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+  $('exportMenu').hidden=true;
+};
+$('expXls').onclick=()=>{
+  const {head,rows}=exportRows();
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const xmlRows=[head,...rows].map(r=>'<Row>'+r.map(v=>{
+    const isNum=typeof v==='number'&&Number.isFinite(v);
+    const type=isNum?'Number':'String';
+    return `<Cell><Data ss:Type="${type}">${esc(v)}</Data></Cell>`;
+  }).join('')+'</Row>').join('');
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="گزارش سرویس‌ها">
+  <Table ss:ExpandedColumnCount="${head.length}" ss:ExpandedRowCount="${rows.length+1}" x:FullColumns="1" x:FullRows="1">
+   ${xmlRows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+  download('BSM_services.xls','\uFEFF'+xml,'application/vnd.ms-excel;charset=utf-8');
+  $('exportMenu').hidden=true;
+};
+
+function writeXls(baseName,sheetName,head,rows){
+  const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const xmlRows=[head,...rows].map(r=>'<Row>'+r.map(v=>{
+    const isNum=typeof v==='number'&&Number.isFinite(v);
+    const type=isNum?'Number':'String';
+    return `<Cell><Data ss:Type="${type}">${esc(v)}</Data></Cell>`;
+  }).join('')+'</Row>').join('');
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="${esc(sheetName)}">
+  <Table ss:ExpandedColumnCount="${head.length}" ss:ExpandedRowCount="${rows.length+1}" x:FullColumns="1" x:FullRows="1">
+   ${xmlRows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+  download(baseName+'.xls','\uFEFF'+xml,'application/vnd.ms-excel;charset=utf-8');
+}
+function writeCsv(baseName,head,rows){
+  const cell=v=>{ let s=String(v??''); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+  download(baseName+'.csv','\uFEFF'+[head,...rows].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function getCustExportData(){
+  const q=key($('cfQuery').value), d=$('cfDebt').value;
+  const list=allCustomers().map(c=>{
+    const paid=c.jobs.filter(x=>!x.cDebt).reduce((s,x)=>s+x.cost,0);
+    const debt=c.jobs.filter(x=>x.cDebt).reduce((s,x)=>s+x.cost,0);
+    return {name:c.cName||'',phone:c.cPhone||'',addr:c.cAddr||'',count:c.jobs.length,paid,debt};
+  }).filter(c=>(!q||key(c.name).includes(q)||phoneKey(c.phone).includes(phoneKey($('cfQuery').value))||key(c.addr).includes(q))&&(!d||(d==='debt'&&c.debt>0)||(d==='clear'&&c.debt===0)));
+  return {
+    head:['نام مشتری','شماره تماس','آدرس','تعداد سفارشات','مبلغ پرداخت‌شده','مقدار بدهی'],
+    rows:list.map(c=>[c.name,c.phone,c.addr,c.count,c.paid,c.debt])
+  };
+}
+function getTechExportData(){
+  const q=key($('tfQuery').value), d=$('tfDebt').value;
+  const list=techs.filter(t=>!t.hidden).map(t=>{
+    const jobs=items.filter(x=>x.techId===t.id);
+    const paid=jobs.filter(x=>!x.tDebt).reduce((s,x)=>s+x.fee,0);
+    const debt=jobs.filter(x=>x.tDebt).reduce((s,x)=>s+x.fee,0);
+    return {name:t.name||'',phone:t.phone||'',addr:t.addr||'',count:jobs.length,sat:satText(t.id),paid,debt};
+  }).filter(t=>(!q||key(t.name).includes(q)||phoneKey(t.phone).includes(phoneKey($('tfQuery').value))||key(t.addr).includes(q))&&(!d||(d==='debt'&&t.debt>0)||(d==='clear'&&t.debt===0)));
+  return {
+    head:['نام سرویس‌کار','شماره تماس','آدرس','تعداد کارها','رضایت','کمیسیون پرداخت‌شده','بدهی کمیسیون'],
+    rows:list.map(t=>[t.name,t.phone,t.addr,t.count,t.sat,t.paid,t.debt])
+  };
+}
+$('custExportBtn').onclick=e=>{ e.stopPropagation(); $('custExportMenu').hidden=!$('custExportMenu').hidden; };
+$('custExpCsv').onclick=()=>{ const {head,rows}=getCustExportData(); writeCsv('BSM_customers',head,rows); $('custExportMenu').hidden=true; };
+$('custExpXls').onclick=()=>{ const {head,rows}=getCustExportData(); writeXls('BSM_customers','مشتریان',head,rows); $('custExportMenu').hidden=true; };
+$('custPdf').onclick=()=>{
+  const {head,rows}=getCustExportData();
+  printDoc('گزارش مشتریان',[grid(head,rows,[22,15,27,10,13,13])]);
+};
+$('techExportBtn').onclick=e=>{ e.stopPropagation(); $('techExportMenu').hidden=!$('techExportMenu').hidden; };
+$('techExpCsv').onclick=()=>{ const {head,rows}=getTechExportData(); writeCsv('BSM_techs',head,rows); $('techExportMenu').hidden=true; };
+$('techExpXls').onclick=()=>{ const {head,rows}=getTechExportData(); writeXls('BSM_techs','سرویس‌کاران',head,rows); $('techExportMenu').hidden=true; };
+$('techPdf').onclick=()=>{
+  const {head,rows}=getTechExportData();
+  printDoc('گزارش سرویس‌کاران',[grid(head,rows,[18,14,22,9,15,11,11])]);
+};
+document.addEventListener('click',()=>{ $('custExportMenu').hidden=true; $('techExportMenu').hidden=true; });
+
+/* ---------- پشتیبان‌گیری و بازیابی ---------- */
+function fileName(){
+  const n=new Date();
+  return 'BSM_'+today().replace(/\//g,'-')+'_'+pad(n.getHours())+'-'+pad(n.getMinutes())+'-'+pad(n.getSeconds())+'.json';
+}
+function saveFile(){
+  const name=fileName();
+  download(name,JSON.stringify({app:'BSM',items,techs,extraCusts,hiddenCusts}),'application/json');
+  dbMeta.lastBackup=nowStamp();
+  saveMeta();
+  mark(false);
+  return name;
+}
+function loadText(text,sourceType,fName){
+  let raw;
+  try{
+    raw=JSON.parse(text);
+  }catch(err){
+    alert('این فایل دیتابیس معتبر نیست');
+    return false;
+  }
+  try{
+    const rawItems=Array.isArray(raw)?raw:(Array.isArray(raw?.items)?raw.items:[]);
+    const rawTechs=Array.isArray(raw?.techs)?raw.techs:[];
+    const rawCusts=Array.isArray(raw?.extraCusts)?raw.extraCusts:[];
+    const rawHiddenCusts=Array.isArray(raw?.hiddenCusts)?raw.hiddenCusts:[];
+    const data=rawItems.map(clean).filter(Boolean);
+    const roster=rawTechs.map(cleanTech).filter(Boolean);
+    const cList=rawCusts.map(cleanCust).filter(Boolean);
+    const hList=[...new Set(rawHiddenCusts.map(String))];
+    linkTechs(data,roster);
+    items=data; techs=roster; extraCusts=cList; hiddenCusts=hList;
+    if(sourceType==='manual'){
+      dbMeta.source='manual';
+      dbMeta.fileName=fName||'';
+    }else{
+      dbMeta.source='browser';
+      dbMeta.fileName='';
+    }
+    saveMeta(); keep();
+    editing=null; dirty=false; resumeId=''; custId='';
+    $('techId').value=''; $('gate').hidden=true;
+    suggestions(); reset(); renderList(); showState();
+    return true;
+  }catch(err){
+    console.error(err);
+    alert('خطا در پردازش فایل دیتابیس: '+(err&&err.message?err.message:''));
+    return false;
+  }
+}
+const openFile=()=>$('file').click();
+function gate(title,text,okText,ok,altText,alt){
+  $('gTitle').textContent=title; $('gText').textContent=text;
+  $('gOk').textContent=okText; $('gAlt').textContent=altText;
+  $('gOk').onclick=ok; $('gAlt').onclick=alt; $('gate').hidden=false;
+}
+$('backup').onclick=()=>{
+  if(confirm('آیا مطمئن هستید که می‌خواهید از اطلاعات فعلی پشتیبان‌گیری (بک‌آپ) بگیرید؟')){
+    const n=saveFile();
+    alert('فایل پشتیبان با موفقیت ذخیره شد:\n'+n);
+  }
+};
+$('restore').onclick=()=>{
+  if(confirm('اطلاعات فعلی با فایلی که انتخاب می‌کنید جایگزین شود؟')) openFile();
+};
+$('file').onchange=async e=>{
+  const f=e.target.files[0];
+  if(f) loadText(await f.text(),'manual',f.name);
+  e.target.value='';
+};
+
+/* ---------- شروع برنامه ---------- */
+loadMeta();
+let loaded=false;
+try{
+  const saved=localStorage.getItem(CACHE);
+  if(saved) loaded=loadText(saved,'browser','');
+  else{
+    const old=localStorage.getItem(KEY)||localStorage.getItem(OLD);
+    if(old){
+      let parsedItems=[], parsedTechs=[];
+      try{ parsedItems=JSON.parse(old); }catch(e){}
+      try{ parsedTechs=JSON.parse(localStorage.getItem(TKEY)||'[]'); }catch(e){}
+      loaded=loadText(JSON.stringify({items:parsedItems,techs:parsedTechs}),'browser','');
+    }
+  }
+}catch(e){}
+if(!loaded){
+  reset(); renderList(); setStatus('');
+  gate('ورود به BSM','اگر قبلاً دیتابیس دارید، «باز کردن دیتابیس» را بزنید و جدیدترین فایل BSM را از Downloads انتخاب کنید.\nاگر بار اول است، «دیتابیس جدید» را بزنید.',
+    'باز کردن دیتابیس',openFile,'دیتابیس جدید',()=>{
+      items=[]; techs=[]; extraCusts=[]; hiddenCusts=[];
+      dbMeta.source='browser'; saveMeta(); keep();
+      $('gate').hidden=true; reset(); renderList(); showState();
+    });
+}else showState();
+if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
