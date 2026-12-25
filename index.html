@@ -685,7 +685,7 @@ const WEEK=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهار
 const $=id=>document.getElementById(id);
 
 let items=[], techs=[], extraCusts=[], hiddenCusts=[];
-let editing=null, dirty=false, resumeId='', custId='';
+let editing=null, dirty=false, resumeId='', custId='', datePicked=false;
 let activeTab='form';
 let dbMeta={source:'browser',fileName:'',lastBackup:'',lastLoaded:''};
 
@@ -973,7 +973,7 @@ function refresh(){
   $('fee').classList.toggle('debt',c.tDebt);
 }
 function reset(){
-  editing=null; dirty=false; $('formView').reset();
+  editing=null; dirty=false; datePicked=false; $('formView').reset();
   setDate('date',today()); $('time').value=nowTime();
   setDate('startDate',''); setDate('endDate','');
   setDate('cSettleDate',''); setDate('tSettleDate','');
@@ -1232,9 +1232,7 @@ function renderDashboard(){
   });
   const rows=[...map.values()];
   const maxCount=Math.max(1,...rows.map(r=>r.count));
-  const maxRev=Math.max(1,...rows.map(r=>r.rev));
-  const maxFeeP=Math.max(1,...rows.map(r=>r.feePaid));
-  const maxFeeD=Math.max(1,...rows.map(r=>r.feeDebt));
+  const maxMoney=Math.max(1,...rows.flatMap(r=>[r.rev,r.feePaid,r.feeDebt]));
 
   const tRev=rows.reduce((s,r)=>s+r.rev,0), tFeeP=rows.reduce((s,r)=>s+r.feePaid,0), tFeeD=rows.reduce((s,r)=>s+r.feeDebt,0);
   $('dashSums').replaceChildren(
@@ -1254,9 +1252,9 @@ function renderDashboard(){
       return b;
     };
     if(dashSeries.count) grp.append(mkBar(r.count/maxCount*100,'#0b5c94','سفارشات: '+r.count));
-    if(dashSeries.rev) grp.append(mkBar(r.rev/maxRev*100,'#16793e','دریافتی مشتری: '+money(r.rev)));
-    if(dashSeries.feePaid) grp.append(mkBar(r.feePaid/maxFeeP*100,'#1393a8','کمیسیون دریافتی: '+money(r.feePaid)));
-    if(dashSeries.feeDebt) grp.append(mkBar(r.feeDebt/maxFeeD*100,'#c62828','بدهی کمیسیون: '+money(r.feeDebt)));
+    if(dashSeries.rev) grp.append(mkBar(r.rev/maxMoney*100,'#16793e','دریافتی مشتری: '+money(r.rev)));
+    if(dashSeries.feePaid) grp.append(mkBar(r.feePaid/maxMoney*100,'#1393a8','کمیسیون دریافتی: '+money(r.feePaid)));
+    if(dashSeries.feeDebt) grp.append(mkBar(r.feeDebt/maxMoney*100,'#c62828','بدهی کمیسیون: '+money(r.feeDebt)));
     col.append(grp,el('div',r.label,'month-label'));
     gridBox.append(col);
   });
@@ -1458,6 +1456,7 @@ function drawCal(){
 }
 function pick(v){
   setDate(target,v); $('modal').hidden=true;
+  if(target==='date') datePicked=true;
   if(['date','startDate','endDate','cSettleDate','tSettleDate'].includes(target)){ dirty=true; refresh(); }
   else if(['dFrom','dTo'].includes(target)) renderDashboard();
   else renderList();
@@ -1477,7 +1476,18 @@ $('closeCal').onclick=()=>$('modal').hidden=true;
 $('formView').oninput=e=>{
   dirty=true;
   if(e.target.id==='cost'||e.target.id==='fee'){ const n=amount(e.target.value); e.target.value=n?money(n):''; }
-  if(e.target.id==='techId'){ if($('techId').value) fillTech(); }
+  if(e.target.id==='techId'){
+    if($('techId').value) fillTech();
+    else $('tName').value=$('tPhone').value=$('tAddr').value='';
+  }
+  if(e.target.id==='tName'){  // نام عوض شد: ارتباط با سرویس‌کار قبلی قطع شود
+    const t=techs.find(x=>x.id===$('techId').value);
+    if(t&&key($('tName').value)!==key(t.name)){
+      $('techId').value='';
+      if($('tPhone').value===t.phone) $('tPhone').value='';
+      if($('tAddr').value===t.addr) $('tAddr').value='';
+    }
+  }
   if(e.target.tagName==='TEXTAREA') fit(e.target);
   refresh();
 };
@@ -1487,14 +1497,23 @@ $('formView').onsubmit=e=>{
   const c=formData();
   if(!c.cName&&!c.cPhone) return alert('حداقل نام یا شماره تماس مشتری را وارد کنید');
   if((c.cDebt&&!c.cost)||(c.tDebt&&!c.fee)) return alert('برای تیک بدهکار، مبلغ را وارد کنید');
+  const orderDate=editing||datePicked?c.date:today();
+  if(c.startDate&&c.startDate<orderDate) return alert('تاریخ شروع خدمات نمی‌تواند قبل از تاریخ ثبت سفارش باشد');
+  if(c.endDate&&c.endDate<orderDate) return alert('تاریخ پایان خدمات نمی‌تواند قبل از تاریخ ثبت سفارش باشد');
+  if(c.startDate&&c.endDate&&c.endDate<c.startDate) return alert('تاریخ پایان خدمات نمی‌تواند قبل از تاریخ شروع باشد');
   savingLock=true;
   $('save').disabled=true;
   try{
     const wasEditing=!!editing;
+    if(!wasEditing){ c.time=nowTime(); c.created=Date.now(); if(!datePicked) c.date=today(); }
     if(!c.techId&&(c.tName||c.tPhone)){
-      const existing=techs.find(t=>!t.hidden&&((phoneKey(c.tPhone)&&phoneKey(t.phone)===phoneKey(c.tPhone))||(!phoneKey(c.tPhone)&&key(c.tName)&&key(t.name)===key(c.tName))));
+      const samePhone=t=>phoneKey(c.tPhone)!==''&&phoneKey(t.phone)===phoneKey(c.tPhone);
+      const matches=techs.filter(t=>key(c.tName)?key(t.name)===key(c.tName):samePhone(t));
+      const existing=matches.find(samePhone)||matches.find(t=>!t.hidden)||matches[0];
       if(existing){
-        c.techId=existing.id;
+        c.techId=existing.id; c.tName=existing.name;
+        c.tPhone=c.tPhone||existing.phone; c.tAddr=c.tAddr||existing.addr;
+        techs=techs.map(t=>t.id===existing.id?{...t,hidden:false}:t);
       }else{
         const newT={id:newId(),name:c.tName||c.tPhone,phone:c.tPhone,addr:c.tAddr,hidden:false};
         techs=[...techs,newT];
@@ -1502,6 +1521,7 @@ $('formView').onsubmit=e=>{
       }
     }
     const next=editing?items.map(x=>x.id===editing?c:x):[...items,c];
+    hiddenCusts=hiddenCusts.filter(k=>k!==custKey(c));
     if(store(next)){
       reset();
       switchTab(c.endDate?'done':'active');
@@ -1651,6 +1671,12 @@ function loadText(text,sourceType,fName){
     alert('این فایل دیتابیس معتبر نیست');
     return false;
   }
+  if(sourceType==='manual'){
+    const list=Array.isArray(raw)?raw:raw?.items;
+    const valid=Array.isArray(list)&&list.every(r=>clean(r))&&(list.length>0||raw.app==='BSM');
+    if(!valid){ alert('این فایل، بک‌آپ سالم BSM نیست. اطلاعات فعلی تغییری نکرد.'); return false; }
+    if(!list.length&&items.length&&!confirm('این بک‌آپ خالی است و همه سفارش‌های فعلی پاک می‌شوند. ادامه می‌دهید؟')) return false;
+  }
   try{
     const rawItems=Array.isArray(raw)?raw:(Array.isArray(raw?.items)?raw.items:[]);
     const rawTechs=Array.isArray(raw?.techs)?raw.techs:[];
@@ -1700,6 +1726,12 @@ $('file').onchange=async e=>{
   if(f) loadText(await f.text(),'manual',f.name);
   e.target.value='';
 };
+
+setInterval(()=>{
+  if(editing) return;
+  $('time').value=nowTime();
+  if(!datePicked&&$('date').dataset.value!==today()){ setDate('date',today()); refresh(); }
+},15000);
 
 /* ---------- شروع برنامه ---------- */
 loadMeta();
